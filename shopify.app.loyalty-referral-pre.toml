@@ -52,3 +52,7 @@ redirect_urls = [
 url = "/widget-data"
 prefix = "apps"
 subpath = "widget"
+
+[network_access]
+allowed_sources = [ ]
+allowed_navigation_hosts = [ "wa.me", "www.facebook.com" ]

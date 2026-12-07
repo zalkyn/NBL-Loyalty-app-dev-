@@ -51,3 +51,7 @@ redirect_urls = [ "https://nbl-dev.app-handler.com/api/auth" ]
 url = "https://nbl-dev.app-handler.com/widget-data"
 subpath = "widget"
 prefix = "apps"
+
+[network_access]
+allowed_sources = [ ]
+allowed_navigation_hosts = [ "wa.me", "www.facebook.com" ]
