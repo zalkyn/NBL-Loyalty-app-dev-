@@ -67,3 +67,13 @@ export const setClientActive = async ({ sessionId, clientId, isActive }) => {
     const { count } = await prisma.apiClient.updateMany({ where: { id: clientId, sessionId }, data: { isActive } });
     if (!count) throw new ManageClientError("That app was not found. Refresh the page.");
 };
+
+/**
+ * Deletes an app and its keys (by cascade); loyalty data is never touched.
+ * Only an app that is turned off, checked in the same statement, so a working
+ * app can't be deleted by one click.
+ */
+export const deleteClient = async ({ sessionId, clientId }) => {
+    const { count } = await prisma.apiClient.deleteMany({ where: { id: clientId, sessionId, isActive: false } });
+    if (!count) throw new ManageClientError("Turn off this app's access before deleting it. If it is already off, refresh the page.");
+};

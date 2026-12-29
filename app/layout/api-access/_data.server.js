@@ -1,7 +1,7 @@
 import prisma from "../../db.server.js";
 import { currentKeyEnvironment } from "../../controller/api/apiKeys.js";
 import { clearLeaderboardCache } from "../../controller/api/leaderboard.js";
-import { ManageClientError, addKey, createClient, revokeKey, setClientActive } from "../../controller/api/manageClients.js";
+import { ManageClientError, addKey, createClient, deleteClient, revokeKey, setClientActive } from "../../controller/api/manageClients.js";
 import { getLeaderboardExclusions, saveLeaderboardExclusions } from "../../controller/appSettings/leaderboardExclusions.js";
 import { logger } from "../../utils/logger.js";
 
@@ -79,6 +79,10 @@ const ACTIONS = {
         const isActive = form.get("isActive") === "true";
         await setClientActive({ sessionId: session.id, clientId: Number(form.get("clientId")) || 0, isActive });
         return { message: isActive ? "Access turned on." : "Access turned off. Its keys no longer work." };
+    },
+    async deleteClient(session, form) {
+        await deleteClient({ sessionId: session.id, clientId: Number(form.get("clientId")) || 0 });
+        return { message: "App deleted." };
     },
     async excludeCustomer(session, form) {
         const gid = await findCustomer(session, form.get("customer"));

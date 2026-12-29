@@ -1,6 +1,6 @@
 # Loyalty API v1: build notes, decisions and examples
 
-Status: **built and tested on the development store. Not deployed to a sandbox or to production.** Last updated 29 December 2026.
+Status: **live in production since 29 December 2026 (PR #31). Not deployed to a sandbox.** Last updated 29 December 2026.
 
 Client developers need only [GUIDE.md](GUIDE.md) and the contract, [openapi.yaml](openapi.yaml). This document sits beside the client's "Loyalty app API build spec" (27 December 2026). This file records where the spec and the current code differ, what we assume until the client decides, and a worked example for every endpoint. All IDs, names, codes and keys below are made up.
 
@@ -319,7 +319,7 @@ Every error has the same shape. Quote `requestId` when reporting a problem.
 
 ### Clients and keys
 
-The simplest way is the **API Access** page in the app's menu. It creates apps and keys, revokes them, shows when each key was last used, manages leaderboard exclusions, and has downloads of the guide and contract for the developer. The spec has no admin screen in v1; this page is an addition. Anyone who can open the app in Shopify admin can use it, and each change is logged without the key.
+The simplest way is the **API Access** page in the app's menu. It creates apps and keys, revokes them, deletes apps that are turned off, shows when each key was last used, manages leaderboard exclusions, and has downloads of the guide and contract for the developer. The spec has no admin screen in v1; this page is an addition. Anyone who can open the app in Shopify admin can use it, and each change is logged without the key.
 
 The scripts below do the same from a terminal.
 

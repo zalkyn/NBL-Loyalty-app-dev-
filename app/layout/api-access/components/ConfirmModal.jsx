@@ -1,4 +1,4 @@
-/** One confirmation for the two actions that cut off a working app. */
+/** One confirmation for the actions that cut off or delete an app. */
 export function ConfirmModal({ modalRef, confirm, busy, onAnswer }) {
     const heading = confirm?.heading ?? "Confirm";
     return (

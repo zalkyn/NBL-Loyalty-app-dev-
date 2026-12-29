@@ -463,6 +463,7 @@ export const EXTRA_TOPICS = [
             { q: "What can't it do?", a: "It can't add or remove points, redeem points, create vouchers, change customers or settings, or get a list of all customers. It also can't see order details, renewal dates, or cancellations made in NB Memberships." },
             { q: "I lost a key. Can I see it again?", a: "No. Create a second key, give it to the developer, then revoke the old one." },
             { q: "A key was shared by mistake. What do I do?", a: "Revoke it straight away. It stops working immediately. Then create a new one." },
+            { q: "How do I remove an app from the list?", a: "Turn off its access, then press Delete app. The app and its keys are removed. Customers and their points don't change." },
             { q: "Who can create keys?", a: "Anyone who can open this app in your Shopify admin." },
         ],
     },

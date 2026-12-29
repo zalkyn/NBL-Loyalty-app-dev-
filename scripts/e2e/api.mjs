@@ -295,7 +295,7 @@ await suite("API Access page: every action", async () => {
     await checkEqual("a second key works", await works(second.newKey.key), 200);
     await checkEqual("a third is refused", (await act({ submitType: "addKey", clientId: app.id })).status, "error");
     const keyId = (await find("Member App")).keys.at(-1).id;
-    for (const [what, fields] of [["revoke", { submitType: "revokeKey", clientId: app.id, keyId }], ["turn off", { submitType: "setActive", clientId: app.id, isActive: false }], ["add a key to", { submitType: "addKey", clientId: app.id }]]) {
+    for (const [what, fields] of [["revoke", { submitType: "revokeKey", clientId: app.id, keyId }], ["turn off", { submitType: "setActive", clientId: app.id, isActive: false }], ["add a key to", { submitType: "addKey", clientId: app.id }], ["delete", { submitType: "deleteClient", clientId: app.id }]]) {
         await checkEqual(`another shop can't ${what} it`, (await act(fields, other)).status, "error");
     }
     await act({ submitType: "revokeKey", clientId: app.id, keyId });
@@ -304,6 +304,17 @@ await suite("API Access page: every action", async () => {
     await checkEqual("turning the app off stops its keys", await works(second.newKey.key), 401);
     await act({ submitType: "setActive", clientId: app.id, isActive: true });
     await checkEqual("turning it on brings them back", await works(second.newKey.key), 200);
+
+    const keep = await act({ submitType: "createClient", name: "Keep me", scopes: "catalogue:read" });
+    const customerData = async () => JSON.stringify(await Promise.all([prisma.customer.findMany({ orderBy: { id: "asc" } }), prisma.transaction.count(), prisma.reward.count(), prisma.referral.count()]));
+    const before = await customerData();
+    await checkEqual("an app that is on can't be deleted", [(await act({ submitType: "deleteClient", clientId: app.id })).status, await works(second.newKey.key)], ["error", 200]);
+    await act({ submitType: "setActive", clientId: app.id, isActive: false });
+    await checkEqual("another shop can't delete it when it is off", [(await act({ submitType: "deleteClient", clientId: app.id }, other)).status, !!(await find("Member App"))], ["error", true]);
+    await checkEqual("delete removes the app and its keys", [(await act({ submitType: "deleteClient", clientId: app.id })).status, await find("Member App"), await prisma.apiKey.count({ where: { apiClientId: app.id } }), await works(second.newKey.key)], ["success", undefined, 0, 401]);
+    await checkEqual("the other app still works", await works(keep.newKey.key), 200);
+    await checkEqual("customers, points, rewards and referrals are unchanged", await customerData(), before);
+    await checkEqual("deleting it again is refused", (await act({ submitType: "deleteClient", clientId: app.id })).status, "error");
 
     const names = async () => (await call("leaderboard")).body.data.map((r) => r.displayName);
     await checkEqual("exclude by email, any case", (await act({ submitType: "excludeCustomer", customer: " C9003@Example.com " })).status, "success");

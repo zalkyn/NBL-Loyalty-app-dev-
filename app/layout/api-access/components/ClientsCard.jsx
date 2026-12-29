@@ -46,6 +46,12 @@ export function ClientsCard({ clients, maxKeys, busy, onSend, onAsk }) {
         button: "Turn off",
         fields: { submitType: "setActive", clientId: client.id, isActive: false },
     });
+    const remove = (client) => onAsk({
+        heading: "Delete app",
+        text: `${client.name} and its keys will be removed from this list. Customers and their points don't change. This can't be undone.`,
+        button: "Delete app",
+        fields: { submitType: "deleteClient", clientId: client.id },
+    });
 
     return (
         <s-section heading="Apps with access">
@@ -74,6 +80,7 @@ export function ClientsCard({ clients, maxKeys, busy, onSend, onAsk }) {
                                     {client.isActive
                                         ? <s-button variant="secondary" tone="critical" disabled={busy} onClick={() => turnOff(client)}>Turn off access</s-button>
                                         : <s-button variant="secondary" disabled={busy} onClick={() => onSend({ submitType: "setActive", clientId: client.id, isActive: true })}>Turn on access</s-button>}
+                                    {!client.isActive && <s-button variant="tertiary" tone="critical" disabled={busy} onClick={() => remove(client)}>Delete app</s-button>}
                                 </s-stack>
                                 {activeKeys >= maxKeys && <s-text color="subdued">An app can have {maxKeys} active keys. Revoke one to create another.</s-text>}
                             </s-stack>
